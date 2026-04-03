@@ -18,16 +18,29 @@ public class GameTest {
 
     @Test
     void throwExceptionWhenInputIsNull(){
-        assertThrows(IllegalArgumentException.class, () -> {
-            game.guess(null);
-        });
+        assertIllegalArgument(null);
     }
 
     @Test
     void throwExceptionWhenInputLengthIsUnmatched(){
-        assertThrows(IllegalArgumentException.class, () -> {
-            game.guess("12");
-        });
+        assertIllegalArgument("12");
     }
+
+    private void assertIllegalArgument(String guessNumber) {
+        try{
+            game.guess(guessNumber);
+            fail();
+        }catch(IllegalArgumentException e){
+
+        }
+    }
+
+    @Test
+    void throwIllegalArgumentExceptionInvalidInput(){
+        assertIllegalArgument(null);
+        assertIllegalArgument("12");
+        assertIllegalArgument("1234");
+    }
+
 
 }

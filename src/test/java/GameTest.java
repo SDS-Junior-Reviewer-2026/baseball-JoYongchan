@@ -7,6 +7,26 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class GameTest {
     private Game game;
+    private void assertIllegalArgument(String guessNumber) {
+        try{
+            game.guess(guessNumber);
+            Assertions.fail();
+        }catch(IllegalArgumentException e){
+
+        }
+    }
+
+    private static void assertMatchedNumber(GuessResult result, boolean solved, int strikes, int balls) {
+        assertThat(result).isNotNull();
+        assertThat(result.isSolved()).isEqualTo(solved);
+        assertThat(result.getStrikes()).isEqualTo(strikes);
+        assertThat(result.getBalls()).isEqualTo(balls);
+    }
+
+    private void generationQuestion(String questionNumber){
+        game.question = questionNumber;
+    }
+
     @BeforeEach
     void setUp() {
         game = new Game();
@@ -28,15 +48,6 @@ public class GameTest {
         assertIllegalArgument("12");
     }
 
-    private void assertIllegalArgument(String guessNumber) {
-        try{
-            game.guess(guessNumber);
-            Assertions.fail();
-        }catch(IllegalArgumentException e){
-
-        }
-    }
-
     @Test
     void throwIllegalArgumentExceptionInvalidInput(){
         assertIllegalArgument(null);
@@ -44,10 +55,6 @@ public class GameTest {
         assertIllegalArgument("1234");
         assertIllegalArgument("12s");
         assertIllegalArgument("121");
-    }
-
-    private void generationQuestion(String questionNumber){
-        game.question = questionNumber;
     }
 
     @Test
@@ -62,12 +69,9 @@ public class GameTest {
         assertMatchedNumber(game.guess("456"), false, 0, 0);
     }
 
-    private static void assertMatchedNumber(GuessResult result, boolean solved, int strikes, int balls) {
-        assertThat(result).isNotNull();
-        assertThat(result.isSolved()).isEqualTo(solved);
-        assertThat(result.getStrikes()).isEqualTo(strikes);
-        assertThat(result.getBalls()).isEqualTo(balls);
+    @Test
+    void returnUnSolvedResultIfSomeMatchedNumber(){
+        generationQuestion("123");
+        assertMatchedNumber(game.guess("120"), false, 2, 0);
     }
-
-
 }
